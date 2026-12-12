@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore aviation accidents in which investigators identified maintenance, inspection, repair, or oversight issues.">
+  <meta name="theme-color" content="#102035">
+  <title>Aviation Maintenance | Accident Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="accidents.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to the catalog</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="site-name"><span class="brand-mark" aria-hidden="true">✈</span> Aviation Safety Study</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="container intro-inner">
+        <div class="intro-copy">
+          <h1 id="page-title">Aviation maintenance accidents</h1>
+          <p>Explore how maintenance, inspection, repair, and oversight decisions can affect flight safety.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container catalog" id="catalog" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="catalog-intro">
+        <div>
+          <h2 id="catalog-title">Accident catalog</h2>
+          <p>Selected civil aviation accidents with documented maintenance findings. Each case links to its investigation report or official investigation page.</p>
+        </div>
+        <dl class="catalog-stats" id="catalog-stats" hidden></dl>
+      </div>
+
+      <noscript><p class="message">Enable JavaScript in your browser to view and filter the accident catalog.</p></noscript>
+      <p class="message" id="load-error" hidden>The catalog data could not be loaded. Keep <code>accidents.js</code> in the same folder as this page.</p>
+
+      <div class="catalog-layout" id="catalog-layout" hidden>
+        <aside class="filter-panel" aria-labelledby="filter-heading">
+          <form id="filters" role="search" aria-labelledby="filter-heading">
+            <div class="filter-header">
+              <h3 id="filter-heading">Search &amp; filters</h3>
+              <button class="reset-btn" type="reset">Reset</button>
+            </div>
+
+            <label for="query">Flight, location, or issue</label>
+            <div class="search-input">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input type="search" id="query" name="query" placeholder="e.g. Flight 261 or fatigue" autocomplete="off">
+            </div>
+
+            <label for="aircraft">Aircraft type</label>
+            <select id="aircraft" name="aircraft"><option value="">All aircraft types</option></select>
+
+            <label for="operation">Operation type</label>
+            <select id="operation" name="operation"><option value="">All operation types</option></select>
+
+            <label for="region">Accident region</label>
+            <select id="region" name="region"><option value="">All regions</option></select>
+
+            <fieldset>
+              <legend>Year range</legend>
+              <div class="year-grid">
+                <div>
+                  <label for="year-from">From</label>
+                  <select id="year-from" name="year-from"><option value="">Earliest</option></select>
+                </div>
+                <div>
+                  <label for="year-to">To</label>
+                  <select id="year-to" name="year-to"><option value="">Latest</option></select>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </aside>
+
+        <section class="results" aria-labelledby="results-heading">
+          <div class="results-bar">
+            <h3><span id="results-heading" role="status" aria-live="polite" aria-atomic="true"></span></h3>
+            <p>Oldest first</p>
+          </div>
+          <p class="message" id="no-results" hidden></p>
+          <ul class="accident-list" id="accident-list" role="list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Aviation Safety Study <span aria-hidden="true">·</span> Aviation maintenance</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <template id="accident-template">
+    <li>
+      <article class="case-card">
+        <p class="case-date"><time></time></p>
+        <h4></h4>
+        <dl class="case-meta">
+          <div><dt>Location &amp; region</dt><dd data-field="location"></dd></div>
+          <div><dt>Aircraft</dt><dd data-field="aircraft"></dd></div>
+          <div><dt>Operation</dt><dd data-field="operation"></dd></div>
+        </dl>
+        <p class="case-summary"></p>
+        <details>
+          <summary>Investigation findings</summary>
+          <dl class="findings">
+            <div><dt data-field="cause-label">Cause</dt><dd data-field="cause"></dd></div>
+            <div class="contributing-factors"><dt data-field="factors-label">Contributing factors</dt><dd data-field="factors"></dd></div>
+            <div><dt>Maintenance finding</dt><dd data-field="maintenance"></dd></div>
+          </dl>
+        </details>
+        <div class="case-source">
+          <p class="authority"></p>
+          <a class="report-link" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </article>
+    </li>
+  </template>
+</body>
+</html>
